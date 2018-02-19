@@ -36,22 +36,22 @@ The most programmer always use go log for testing. nxlog4go aimed the replacemen
 
 |Log Function   |Level |Default |
 |---------------|------|--------|
-|Finest 		|0     |Omit |
-|Fine 			|1     |Omit |
-|Debug 			|2     | |
-|Trace 			|3     | |
-|Info 			|4     | |
-|Warn 			|5     | |
-|Error 			|6     | |
-|Critical   	|7     | |
+|Finest(...)	|0     |Omit |
+|Fine(...)	|1     |Omit |
+|Debug(...)	|2     | |
+|Trace(...)	|3     | |
+|Info(...)	|4     | |
+|Warn(...)	|5     | |
+|Error(...)	|6     | |
+|Critical(...) 	|7     | |
 
 ## Set display level
 
 For example:
 
 ```
-	log.GetLogger().SetLevel(log.FINE)
-	log.Fine("This should be not omitted now.")
+log.GetLogger().SetLevel(log.FINE)
+log.Fine("This should be not omitted now.")
 ```
 
 **log.GetLogger()** return the point of default Global Logger.
