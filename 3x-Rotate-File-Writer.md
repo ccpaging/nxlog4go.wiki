@@ -1,4 +1,4 @@
-Building a new rotate file writer:
+## Building a new rotate file writer
 
 ```go
 rfw := l4g.NewRotateFileWriter("_rfw.log").SetMaxSize(1024 * 5).SetMaxBackup(10)
