@@ -1,5 +1,3 @@
-Using io.MultiWriter in nxlog4go
-
 ## Rotate file writer
 
 Building a new rotate file writer:
