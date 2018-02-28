@@ -1,5 +1,3 @@
-## Rotate file writer
-
 Building a new rotate file writer:
 
 ```
@@ -16,7 +14,7 @@ rfw := l4g.NewRotateFileWriter("_rfw.log").SetDaily(true)
 
 Rotating file every day at midnight.
 
-## Setting MultiWriter
+## Setting output as MultiWriter
 
 Logging message to term console and rotate file writer too.
 
