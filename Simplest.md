@@ -57,3 +57,9 @@ log.Fine("This should be not omitted now.")
 **log.GetLogger()** return the point of default Global Logger.
 
 **SetLevel(log.FINE)** sets level to **log.FINE**.
+
+## More setting
+
+See also:
+
+[example.go](https://github.com/ccpaging/nxlog4go/blob/master/examples/example.go)
