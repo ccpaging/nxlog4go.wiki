@@ -8,7 +8,7 @@
 
 The appender is running in go routine.
 
-## Developing you own appender
+## Close
 
 ## See also
 
