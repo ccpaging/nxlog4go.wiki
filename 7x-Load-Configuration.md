@@ -1,12 +1,12 @@
-¸Õ¿ªÊ¼½Ó´¥log4goÏîÄ¿Ê±£¬Ã»ÓĞ×¢Òâµ½ÅäÖÃµÄÖØÒªĞÔ¡£
+åˆšå¼€å§‹æ¥è§¦log4goé¡¹ç›®æ—¶ï¼Œæ²¡æœ‰æ³¨æ„åˆ°é…ç½®çš„é‡è¦æ€§ã€‚
 
-ÔÄ¶ÁÁËlog4j¡¢log4net¡¢log4cpp¡¢log4cplusµÄ²¿·Ö´úÂë£¬·¢ÏÖËüÃÇ¶¼ÊÇÒÔxmlÅäÖÃÀ´Çı¶¯ÈÕÖ¾ÏµÍ³ÔËĞĞµÄ¡£
+é˜…è¯»äº†log4jã€log4netã€log4cppã€log4cplusçš„éƒ¨åˆ†ä»£ç ï¼Œå‘ç°å®ƒä»¬éƒ½æ˜¯ä»¥xmlé…ç½®æ¥é©±åŠ¨æ—¥å¿—ç³»ç»Ÿè¿è¡Œçš„ã€‚
 
 ---
 
-## ¶à¸öÔ´ÎÄ¼ş¹²ÏíÒ»¸ölogger
+## å¤šä¸ªæºæ–‡ä»¶å…±äº«ä¸€ä¸ªlogger
 
-×î¼òµ¥µÄ·½Ê½ÊÇĞÂ½¨Ò»¸ölogger.goÎÄ¼ş¡£
+æœ€ç®€å•çš„æ–¹å¼æ˜¯æ–°å»ºä¸€ä¸ªlogger.goæ–‡ä»¶ã€‚
 
 ```go
 package main
@@ -21,9 +21,9 @@ import (
 var log = l4g.GetLogger()
 ```
 
-`l4g.GetLogger()` ´Ónxlog4goÖĞÈ¡³öÔ¤¶¨ÒåµÄlogger¡£
+`l4g.GetLogger()` ä»nxlog4goä¸­å–å‡ºé¢„å®šä¹‰çš„loggerã€‚
 
-»òÕßÓÃ`l4g.New(l4g.DEBUG)` ĞÂ½¨È«¾Ö Logger¡£
+æˆ–è€…ç”¨`l4g.New(l4g.DEBUG)` æ–°å»ºå…¨å±€ Loggerã€‚
 
 ```go
 var log = l4g.New(l4g.DEBUG)
@@ -31,15 +31,15 @@ var log = l4g.New(l4g.DEBUG)
 
 ---
 
-## ³õÊ¼»¯logger
+## åˆå§‹åŒ–logger
 
-¿ÉÒÔÔÚĞÂ½¨Ê±Ö±½ÓÁ´½ÓÅäÖÃº¯Êı¡£
+å¯ä»¥åœ¨æ–°å»ºæ—¶ç›´æ¥é“¾æ¥é…ç½®å‡½æ•°ã€‚
 
 ```go
 var log = l4g.GetLogger().SetCaller(false).SetPattern("[%T] [%L] (%s) %M\n")
 ```
 
-»òÕßÔÚinit()ÖĞÅäÖÃ£¬Èç¹û²»Ê¹ÓÃÅäÖÃÎÄ¼şµÄ»°¡£
+æˆ–è€…åœ¨init()ä¸­é…ç½®ï¼Œå¦‚æœä¸ä½¿ç”¨é…ç½®æ–‡ä»¶çš„è¯ã€‚
 
 ```go
 var log = l4g.GetLogger()
@@ -47,18 +47,17 @@ var log = l4g.GetLogger()
 init() {
     log = log.SetCaller(false).SetPattern("[%T] [%L] (%s) %M\n")
 }
-
 ```
 
 ---
 
-## ×¼±¸ xml ÅäÖÃÎÄ¼ş
+## å‡†å¤‡ xml é…ç½®æ–‡ä»¶
 
-×¼±¸xmlÅäÖÃÎÄ¼ş¡£Ïê¼û£º[config.xml](https://github.com/ccpaging/nxlog4go/blob/master/examples/config.xml)
+å‡†å¤‡xmlé…ç½®æ–‡ä»¶ã€‚è¯¦è§ï¼š[config.xml](https://github.com/ccpaging/nxlog4go/blob/master/examples/config.xml)
 
-·½±ãµÄ°ì·¨ÊÇ²ÎÕÕÒÔÉÏÎÄ¼ş½øĞĞĞŞ¸Ä¡£
+æ–¹ä¾¿çš„åŠæ³•æ˜¯å‚ç…§ä»¥ä¸Šæ–‡ä»¶è¿›è¡Œä¿®æ”¹ã€‚
 
-ÒÔ color term appender ÎªÀı
+ä»¥ color term appender ä¸ºä¾‹
 
 ```xml
 <logging>
@@ -72,29 +71,29 @@ init() {
 
 * enabled - filter attribute
 
-  Filter»ò³ÆÎª AppenderµÄÊ¹ÄÜÊôĞÔ¡£enabled = true£¬´ò¿ª¡£enabled = false£¬¹Ø±Õ¡£
+  Filteræˆ–ç§°ä¸º Appenderçš„ä½¿èƒ½å±æ€§ã€‚enabled = trueï¼Œæ‰“å¼€ã€‚enabled = falseï¼Œå…³é—­ã€‚
 
 * tag
 
-  ÔÚlog4goÀïÓÃÁËÁ½¸ö×Ö¶Î¡ª¡ªtagºÍtype¡£ÔÚ nxlog4go ÖĞºÏ²¢³ÉÒ»¸ö£¬±êÊ¶ Appender µÄÀàĞÍ¡£
+  åœ¨log4goé‡Œç”¨äº†ä¸¤ä¸ªå­—æ®µâ€”â€”tagå’Œtypeã€‚åœ¨ nxlog4go ä¸­åˆå¹¶æˆä¸€ä¸ªï¼Œæ ‡è¯† Appender çš„ç±»å‹ã€‚
 
-  ÔÚ³ÌĞòÖĞ£¬nxlog4goÔ¤×°ÔØ£¨Preload£©ËùÓĞ¿ÉÄÜÓÃµ½µÄ Appender£¬Ö¸¶¨Ã¿¸ö Appender µÄ tag¡£
+  åœ¨ç¨‹åºä¸­ï¼Œnxlog4goé¢„è£…è½½ï¼ˆPreloadï¼‰æ‰€æœ‰å¯èƒ½ç”¨åˆ°çš„ Appenderï¼ŒæŒ‡å®šæ¯ä¸ª Appender çš„ tagã€‚
 
-  È»ºó×°ÔØÅäÖÃÎÄ¼ş£¬ÓÃ tag ×Ö¶ÎÆ¥Åä Appender¡£
+  ç„¶åè£…è½½é…ç½®æ–‡ä»¶ï¼Œç”¨ tag å­—æ®µåŒ¹é… Appenderã€‚
 
-  Í¨¹ı Preload - tag - Load »úÖÆ£¬nxlog4go ¿ÉÒÔÓÃÅäÖÃÇı¶¯Î´ÖªµÄÀ©Õ¹ Appender¡£
+  é€šè¿‡ Preload - tag - Load æœºåˆ¶ï¼Œnxlog4go å¯ä»¥ç”¨é…ç½®é©±åŠ¨æœªçŸ¥çš„æ‰©å±• Appenderã€‚
 
 * level
 
-  ÈÕÖ¾¹ıÂË¼¶±ğ¡£nxlog4go½ö´¦Àí´óÓÚµÈÓÚ level µÄÈÕÖ¾¡£
+  æ—¥å¿—è¿‡æ»¤çº§åˆ«ã€‚nxlog4goä»…å¤„ç†å¤§äºç­‰äº level çš„æ—¥å¿—ã€‚
 
 * property - attribute
 
-  Ã¿ÖÖ Appender ¶¼ÓĞ×Ô¼ºµÄ Options¡£
+  æ¯ç§ Appender éƒ½æœ‰è‡ªå·±çš„ Optionsã€‚
   
-  ÀıÈçÉÏÀıÖĞÉèÖÃ PatternLayout µÄPattern¡£¡°%R¡±±íÊ¾»Ø³µ»»ĞĞ£¬¼´³ÌĞòÖĞµÄ¡°\n¡±¡£
+  ä¾‹å¦‚ä¸Šä¾‹ä¸­è®¾ç½® PatternLayout çš„Patternã€‚â€œ%Râ€è¡¨ç¤ºå›è½¦æ¢è¡Œï¼Œå³ç¨‹åºä¸­çš„â€œ\nâ€ã€‚
 
-  Í¨¹ı²Î¿´Ô´ÎÄ¼ş¿ÉÒÔ»ñµÃÏêÏ¸µÄĞÅÏ¢¡£ÀıÈç£º[filelog.go](https://github.com/ccpaging/nxlog4go/blob/master/file/filelog.go)
+  é€šè¿‡å‚çœ‹æºæ–‡ä»¶å¯ä»¥è·å¾—è¯¦ç»†çš„ä¿¡æ¯ã€‚ä¾‹å¦‚ï¼š[filelog.go](https://github.com/ccpaging/nxlog4go/blob/master/file/filelog.go)
 
 ```go
 func (fa *FileAppender) SetOption(name string, v interface{}) error {
@@ -126,44 +125,45 @@ func (fa *FileAppender) SetOption(name string, v interface{}) error {
 		return l4g.ErrBadOption
 	}
 	return nil
-}```
+}
+```
 
 ---
 
-## ×°ÔØ xml ÅäÖÃÇı¶¯nxlog4goÔËĞĞ
+## è£…è½½ xml é…ç½®é©±åŠ¨nxlog4goè¿è¡Œ
 
 ```go
 func main() {
-	// ´ò¿ªxmlÅäÖÃÎÄ¼ş
+	// æ‰“å¼€xmlé…ç½®æ–‡ä»¶
 	fd, err := os.Open(filename)
 	if err != nil {
 		panic(fmt.Sprintf("Can't load xml config file: %s %v", filename, err))
 	}
-	// ¶ÁÈ¡xmlÄÚÈİµ½buf
+	// è¯»å–xmlå†…å®¹åˆ°buf
 	buf, err := ioutil.ReadAll(fd)
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Could not read %q: %s\n", filename, err)
 		os.Exit(1)
 	}
-	// ¹Ø±ÕÅäÖÃÎÄ¼ş
+	// å…³é—­é…ç½®æ–‡ä»¶
 	fd.Close()
 
-	// ĞÂ½¨logger config, ¾ßÌå½á¹¹Ïê¼ûfilters.go, appender.go
+	// æ–°å»ºlogger config, å…·ä½“ç»“æ„è¯¦è§filters.go, appender.go
 	xc := new(l4g.LoggerConfig)
 	if err := xml.Unmarshal(buf, xc); err != nil {
 		fmt.Fprintf(os.Stderr, "Could not parse XML configuration. %s\n", err)
 		os.Exit(1)
 	}
 
-	// ĞÂ½¨filters
+	// æ–°å»ºfilters
 	fs := l4g.NewFilters()
 
-	// Ô¤×°ÔØËùÓĞ¿ÉÄÜÓÃµ½µÄ Appender
+	// é¢„è£…è½½æ‰€æœ‰å¯èƒ½ç”¨åˆ°çš„ Appender
 	fs.Preload("color", colorlog.NewAppender())
 	fs.Preload("file", filelog.NewAppender("_test.log", 0))
 	fs.Preload("socket", socketlog.NewAppender("udp", "127.0.0.1:12124"))
 
-	// Ô¤×°ÔØ xml ¸ñÊ½ÈÕÖ¾ÎÄ¼ş
+	// é¢„è£…è½½ xml æ ¼å¼æ—¥å¿—æ–‡ä»¶
 	xa := filelog.NewAppender("_test.log", 0)
 	xa.SetOption("head","<log created=\"%D %T\">%R")
 
@@ -179,10 +179,10 @@ func main() {
 	
 	fmt.Println(len(*fs), "appenders pre-installed")
 
-	// ×°ÔØÅäÖÃ²¢×Ô¶¯É¾³ıÎ´ÓÃµÄappender
+	// è£…è½½é…ç½®å¹¶è‡ªåŠ¨åˆ é™¤æœªç”¨çš„appender
 	fs.LoadConfiguration(xc.Filters)
 	if filt, isExist := (*fs)["color"]; isExist {
-		// ÒÑÓĞ color term appender. ¹Ø±ÕÈ±Ê¡µÄ writer
+		// å·²æœ‰ color term appender. å…³é—­ç¼ºçœçš„ writer
 		log.SetOutput(nil)
 	}
 	log.SetFilters(fs)
@@ -196,20 +196,20 @@ func main() {
 
 	log.Shutdown()
 
-	// »òÕß·Ö²½Ö´ĞĞ
+	// æˆ–è€…åˆ†æ­¥æ‰§è¡Œ
 
-	// Ğ¶ÔØfilters
+	// å¸è½½filters
 	// log.SetFilters(nil)
-	// ¹Ø±ÕÈ«²¿filters
+	// å…³é—­å…¨éƒ¨filters
 	// fs.Close()
 }
 ```
 
 ---
 
-## xml ¸ñÊ½µÄÈÕÖ¾ÎÄ¼ş
+## xml æ ¼å¼çš„æ—¥å¿—æ–‡ä»¶
 
-¸½´øÊµÏÖÁËxml¸ñÊ½µÄÈÕÖ¾ÎÄ¼ş¡£¼òµ¥µÄÉèÖÃ Head, Foot, ºÍPatternLayout¾Í¿ÉÒÔ¡£ÀıÈç£º
+é™„å¸¦å®ç°äº†xmlæ ¼å¼çš„æ—¥å¿—æ–‡ä»¶ã€‚ç®€å•çš„è®¾ç½® Head, Foot, å’ŒPatternLayoutå°±å¯ä»¥ã€‚ä¾‹å¦‚ï¼š
 
 ```go
 	xa := filelog.NewAppender("_test.log", 0)
@@ -225,7 +225,7 @@ func main() {
 	xa.SetOption("foot", "</log>%R")
 ```
 
-Éú³ÉµÄÈÕÖ¾ÎÄ¼şÄÚÈİÈçÏÂ£º
+ç”Ÿæˆçš„æ—¥å¿—æ–‡ä»¶å†…å®¹å¦‚ä¸‹ï¼š
 
 ```log
 <log created="2018/03/26 13:50:25">
@@ -241,9 +241,9 @@ func main() {
     </record>
 ```
 
-* Ö»ÓĞ¹ö¶¯ÈÕÖ¾ÎÄ¼şÊ±²Å»áĞ´Èë Foot
+* åªæœ‰æ»šåŠ¨æ—¥å¿—æ–‡ä»¶æ—¶æ‰ä¼šå†™å…¥ Foot
 
-## ²Î¿¼Ô´ÎÄ¼ş
+## å‚è€ƒæºæ–‡ä»¶
 
 [jsonconfig.go](https://github.com/ccpaging/nxlog4go/blob/master/examples/jsonconfig.go)
 
