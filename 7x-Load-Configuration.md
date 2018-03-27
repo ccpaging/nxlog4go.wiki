@@ -2,6 +2,8 @@
 
 阅读了log4j、log4net、log4cpp、log4cplus的部分代码，发现它们都是以xml配置来驱动日志系统运行的。
 
+---
+
 ## 多个源文件共享一个logger
 
 最简单的方式是新建一个logger.go文件。
@@ -27,6 +29,8 @@ var log = l4g.GetLogger()
 var log = l4g.New(l4g.DEBUG)
 ```
 
+---
+
 ## 初始化logger
 
 可以在新建时直接链接配置函数。
@@ -46,71 +50,13 @@ init() {
 
 ```
 
-* 打开 LogLog 内部日志
+---
 
-```go
-	l4g.GetLogLog().SetLevel(l4g.TRACE)
-``` 
+## 准备 xml 配置文件
 
-缺省状态下，loglog 是 nil。调用`GetLogLog()`自动新建。源程序如下：
+准备xml配置文件。详见：[config.xml](https://github.com/ccpaging/nxlog4go/blob/master/examples/config.xml)
 
-```go
-// Return internal logger.
-// This logger used to output log statements from within the package.
-// Do not set any filters.
-func GetLogLog() *Logger {
-	if loglog == nil {
-		loglog = New(_SILENT_).SetPrefix("nxlog4go").SetPattern("%T %P:%S %L %M\n").SetCaller(false)
-	}
-	return loglog
-}
-```
-
-详见：
-
-[loglog.go](https://github.com/ccpaging/nxlog4go/blob/master/loglog.go)
-
-* 关闭 runtime.Caller
-
-runtime.Caller 耗费 cpu 时间比较多。不适合生产环境下使用。
-
-```go
-    log.SetCaller(false)
-```
-
-source 参数可以用函数参数的方式传递。
-
-如果使用了多个 package 共享 logger且含同一组 Appender，可以用prefix来记录模块名。
-
-## 封装日志函数
-
-一般来说，nxlog4go已经封装的日志函数足够用了。
-
-在应用里做封装是因为关闭了runtime.Caller，需要传递source参数。
-
-```go
-func Debug(source string, arg0 interface{}, args ...interface{}) {
-	log.Log(l4g.DEBUG, source, arg0, args ...)
-}
-
-func Info(source string, arg0 interface{}, args ...interface{}) {
-	log.Log(l4g.INFO, source, arg0, args ...)
-}
-
-func Warn(source string, arg0 interface{}, args ...interface{}) {
-	log.Log(l4g.WARNING, source, arg0, args ...)
-}
-
-func Error(source string, arg0 interface{}, args ...interface{}) {
-	log.Log(l4g.ERROR, source, arg0, args ...)
-}
-```
-
-## 用 xml 配置驱动
-
-准备xml配置文件。详见：
-
-[config.xml](https://github.com/ccpaging/nxlog4go/blob/master/examples/config.xml)
+方便的办法是参照以上文件进行修改。
 
 以 color term appender 为例
 
@@ -148,6 +94,119 @@ func Error(source string, arg0 interface{}, args ...interface{}) {
   
   例如上例中设置 PatternLayout 的Pattern。“%R”表示回车换行，即程序中的“\n”。
 
+  通过参看源文件可以获得详细的信息。例如：[filelog.go](https://github.com/ccpaging/nxlog4go/blob/master/file/filelog.go)
+
+```go
+func (fa *FileAppender) SetOption(name string, v interface{}) error {
+	fa.mu.Lock()
+	defer fa.mu.Unlock()
+
+	switch name {
+	case "filename":
+		...
+	case "flush":
+		...
+	case "maxbackup":
+		...
+	case "cycle":
+		...
+	case "clock", "delay0":
+		...
+	case "daily":
+		...
+	case "maxsize":
+		...
+	case "pattern", "format", "utc":
+		...
+	case "head":
+		...
+	case "foot":
+		...
+	default:
+		return l4g.ErrBadOption
+	}
+	return nil
+}```
+
+---
+
+## 装载 xml 配置驱动nxlog4go运行
+
+```go
+func main() {
+	// 打开xml配置文件
+	fd, err := os.Open(filename)
+	if err != nil {
+		panic(fmt.Sprintf("Can't load xml config file: %s %v", filename, err))
+	}
+	// 读取xml内容到buf
+	buf, err := ioutil.ReadAll(fd)
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Could not read %q: %s\n", filename, err)
+		os.Exit(1)
+	}
+	// 关闭配置文件
+	fd.Close()
+
+	// 新建logger config, 具体结构详见filters.go, appender.go
+	xc := new(l4g.LoggerConfig)
+	if err := xml.Unmarshal(buf, xc); err != nil {
+		fmt.Fprintf(os.Stderr, "Could not parse XML configuration. %s\n", err)
+		os.Exit(1)
+	}
+
+	// 新建filters
+	fs := l4g.NewFilters()
+
+	// 预装载所有可能用到的 Appender
+	fs.Preload("color", colorlog.NewAppender())
+	fs.Preload("file", filelog.NewAppender("_test.log", 0))
+	fs.Preload("socket", socketlog.NewAppender("udp", "127.0.0.1:12124"))
+
+	// 预装载 xml 格式日志文件
+	xa := filelog.NewAppender("_test.log", 0)
+	xa.SetOption("head","<log created=\"%D %T\">%R")
+
+	xa.SetOption("pattern", 
+`	<record level="%L">
+		<timestamp>%D %T</timestamp>
+		<source>%S</source>
+		<message>%M</message>
+	</record>%R`)
+
+	xa.SetOption("foot", "</log>%R")
+	fs.Preload("xml", xa)
+	
+	fmt.Println(len(*fs), "appenders pre-installed")
+
+	// 装载配置并自动删除未用的appender
+	fs.LoadConfiguration(xc.Filters)
+	if filt, isExist := (*fs)["color"]; isExist {
+		// 已有 color term appender. 关闭缺省的 writer
+		log.SetOutput(nil)
+	}
+	log.SetFilters(fs)
+	fmt.Println(len(*fs), "appenders configured ok")
+
+	// And now we're ready!
+	log.Finest("This will only go to those of you really cool UDP kids!  If you change enabled=true.")
+	log.Debug("Oh no!  %d + %d = %d!", 2, 2, 2+2)
+	log.Trace("Oh no!  %d + %d = %d!", 2, 2, 2+2)
+	log.Info("About that time, eh chaps?")
+
+	log.Shutdown()
+
+	// 或者分步执行
+
+	// 卸载filters
+	// log.SetFilters(nil)
+	// 关闭全部filters
+	// fs.Close()
+}
+```
+
+---
+
 ## xml 格式的日志文件
 
 附带实现了xml格式的日志文件。简单的设置 Head, Foot, 和PatternLayout就可以。例如：
@@ -184,13 +243,7 @@ func Error(source string, arg0 interface{}, args ...interface{}) {
 
 * 只有滚动日志文件时才会写入 Foot
 
-## Preload appenders
-
-## Configure logger
-
-## Close logger
-
-## Example
+## 参考源文件
 
 [jsonconfig.go](https://github.com/ccpaging/nxlog4go/blob/master/examples/jsonconfig.go)
 
