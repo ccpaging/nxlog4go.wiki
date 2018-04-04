@@ -44,7 +44,7 @@ var log = l4g.GetLogger().SetCaller(false).SetPattern("[%T] [%L] (%s) %M\n")
 ```go
 var log = l4g.GetLogger()
 
-init() {
+func init() {
     log = log.SetCaller(false).SetPattern("[%T] [%L] (%s) %M\n")
 }
 ```
