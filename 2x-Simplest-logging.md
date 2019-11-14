@@ -29,7 +29,7 @@ import (
 }
 ```
 
-## Package Level Logging
+## Package Standard Logging
 
 * Standard logging
 
@@ -41,7 +41,7 @@ import (
     ...
 ```
 
-* Standard logging with key, value...
+* With key, value...
 
 ```
     logger.With(key, value...).Debug(format, args...)
@@ -51,7 +51,7 @@ import (
     ...
 ```
 
-* Compatible go standard lib
+* Compatible go std lib
 
 ```
     logger.Print(v ...interface{})
